@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Megharaj C: Portfolio</title>
+<meta name="claude:search" content="Megharaj’s portfolio styled as a black and white retro video game. Projects appear as levels, skills as power-ups and experience as a quest log, plus a trophy room, with a scroll progress bar.">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#000;--pop:#ffe500;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--fg:#fff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--fg:#fff;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:17px/1.55 'Space Grotesk',system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.px,.btn{font-family:'Jersey 10',Impact,monospace;font-weight:400;line-height:.95}
+h1{font-size:clamp(5rem,27vw,15rem);overflow-wrap:anywhere}
+h2{font-size:clamp(3.2rem,13vw,7rem);margin-bottom:28px}
+h3{font-size:2.6rem}
+.wrap{max-width:900px;margin:auto;padding:72px 20px}
+.hud{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:4px solid var(--fg);display:flex;gap:14px;align-items:center;padding:8px 16px;font-size:1.5rem}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12}
+.bar{flex:1;height:16px;border:3px solid var(--fg)}
+.bar i{display:block;height:100%;width:0;background:var(--pop)}
+.hero{min-height:80svh;display:flex;flex-direction:column;justify-content:center}
+.hero p{max-width:34ch;font-size:1.2rem;margin:20px 0 32px}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+.btn{font-size:2rem;text-decoration:none;color:var(--fg);background:var(--bg);border:4px solid var(--fg);padding:8px 22px;box-shadow:6px 6px 0 var(--fg);transition:.15s;cursor:pointer}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--fg);background:var(--pop);color:#000}
+.btn:active{transform:translate(6px,6px);box-shadow:none}
+.blink{display:inline-block;width:.45em;height:.75em;background:var(--pop);margin-left:.08em;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+.levels{display:grid;gap:44px}
+.level{border:4px solid var(--fg);box-shadow:8px 8px 0 var(--fg);background:var(--bg);width:min(100%,640px);position:relative}
+.level:nth-child(even){justify-self:end}
+.level:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-52px;height:40px;border-left:8px dotted var(--fg)}
+.level summary{list-style:none;cursor:pointer;padding:22px;display:block}
+.level summary::-webkit-details-marker{display:none}
+.level summary:hover,.level[open] summary{background:var(--fg);color:var(--bg)}
+.level summary:hover .px,.level[open] .px{color:var(--pop)}
+.level .px{font-size:1.6rem;display:flex;justify-content:space-between}
+.level>div{padding:22px;border-top:4px solid var(--fg)}
+.level>div a{display:inline-block;margin-top:18px}
+.powers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.power{font:inherit;color:var(--fg);background:var(--bg);border:4px solid var(--fg);padding:18px 14px;text-align:center;transition:.15s}
+.power b{display:block;font:400 3.5rem/1 'Jersey 10',monospace}
+.power:hover{transform:rotate(-3deg) scale(1.05)}
+.power:hover,.power.on{background:var(--pop);color:#000}
+#tip{margin-top:24px;min-height:3.2em;font-weight:700}
+.quest{border-top:4px dashed var(--fg);padding:18px 0}
+.end{text-align:center}.end .row{justify-content:center}
+:focus-visible{outline:4px solid var(--pop);outline-offset:4px}
+.hide{opacity:0;transform:translateY(40px)}
+.rv{transition:opacity .5s steps(6),transform .5s steps(6)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.bar{position:relative}
+#hero{position:absolute;bottom:-4px;left:0;width:20px;height:24px;translate:-50% 0;shape-rendering:crispEdges;fill:var(--fg)}
+#hero.run{animation:hop .25s steps(2) infinite}
+@keyframes hop{50%{margin-bottom:5px}}
+.tape{overflow:hidden;background:var(--fg);color:var(--bg);rotate:-3deg;scale:1.05;white-space:nowrap;font:400 2.2rem 'Jersey 10',monospace;padding:8px 0}
+.tape div{display:inline-block;animation:tape 18s linear infinite}
+@keyframes tape{to{transform:translateX(-50%)}}
+.level{rotate:-1.5deg;transition:rotate .2s,scale .2s}
+.level:nth-child(even){rotate:1.5deg}
+.level:hover{rotate:0deg;scale:1.03}
+.level summary::before{content:"";display:block;height:14px;margin-bottom:14px;background:repeating-linear-gradient(90deg,currentColor 0 8px,transparent 8px 16px)}
+.bit{position:fixed;width:10px;height:10px;background:var(--pop);border:2px solid #000;pointer-events:none;z-index:20}
+#bot{position:fixed;left:0;top:0;width:48px;height:56px;pointer-events:none;z-index:19;shape-rendering:crispEdges;filter:drop-shadow(0 0 2px #888)}
+</style>
+</head>
+<body>
+<header class="hud px"><span id="hudName"></span><div class="bar" aria-hidden="true"><i id="xp"></i><svg id="hero" viewBox="0 0 5 6"><path d="M1 0h3v2H1zM0 2h5v2H0zM1 4h1v2H1zM3 4h1v2H3z"/></svg></div><span id="pct">0%</span></header>
+<main>
+<section class="wrap hero">
+  <h1><span id="name"></span><span class="blink"></span></h1>
+  <h3>AI/ML and full-stack developer</h3>
+  <p id="intro"></p>
+  <div class="row"><a class="btn" href="#levels">View projects</a><a class="btn" href="#contact">Contact me</a><a class="btn" id="gh" target="_blank" rel="noopener">GitHub</a></div>
+</section>
+<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+<section class="wrap"><h2>About</h2><p>I’m a BCA graduate with internships in AI research, AI/ML and web design, now working as an IT Support Engineer. I use AI and automation to cut manual work, and I’m looking for an entry-level software or AI/ML role.</p></section>
+<section class="wrap" id="levels"><h2>Projects</h2><div class="levels" id="lv"></div></section>
+<section class="wrap"><h2>Skills</h2><div class="powers" id="pw"></div></section>
+<section class="wrap"><h2>Experience</h2><div id="q"></div></section>
+<section class="wrap"><h2>Education and awards</h2><div id="tr"></div></section>
+<section class="wrap end" id="contact"><h2>Contact</h2><p id="outro" style="margin-bottom:28px"></p><div class="row" id="links"></div></section>
+</main>
+
+<script>
+/* ===== EDIT ALL YOUR TEXT HERE ===== */
+const ME = {
+  name: "Megharaj",
+  intro: "AI/ML and full-stack developer in Bangalore. BCA graduate building AI apps, APIs and automation that cut manual work.",
+  github: "https://github.com/meghraj272004",
+  outro: "Insert coin: let’s build something together.",
+  links: [
+    ["Email", "mailto:meghraj272004@gmail.com"],
+    ["LinkedIn", "https://linkedin.com/in/meghraj-c-45082b29b"],
+    ["GitHub", "https://github.com/meghraj272004"]
+  ],
+  levels: [ // [title, short line, details, link]
+    ["VLSI IND", "Company website", "A website for semiconductor design services.", "https://vlsi-ind-in.vercel.app/"],
+    ["TwinOrg", "AI digital twin", "A web app built around the idea of an AI digital twin.", "https://digital-twin-coral-xi.vercel.app/"],
+    ["Boredom Killer", "Fun and games", "Instant activities, brain games and creative challenges for when you’re bored.", "https://boreddomgame.netlify.app/"]
+  ],
+  powers: [ // [icon, name, what you do with it]
+    ["◆", "AI / ML", "Gemini API, NLP, Gradient Boosting, AI automation."],
+    ["⌘", "Code", "Python, HTML, CSS and basic JavaScript."],
+    ["▲", "Full-stack", "React, Node.js, Express, Flask, REST APIs, JWT."],
+    ["▤", "Data & cloud", "MongoDB, Firebase, AWS, Power BI."],
+    ["⚙", "Tools", "Docker, basic Git, Claude, Lovable, Antigravity, Stitch."],
+    ["▦", "Design", "Canva, Wix, Framer."]
+  ],
+  quests: [ // [role, place and dates, details]
+    ["IT Support Engineer", "Win-X Repair, Aug 2026 to now", "L1/L2 support, hardware repair, OS setup, data recovery and Windows domain troubleshooting."],
+    ["AI/ML Intern", "Advi Groups, Dec 2025 to Jan 2026", "Applied AI tools to business workflows."],
+    ["AI Research Intern", "Sanna Innovations, Jul to Oct 2025", "Built AI agents for lead generation and cold outreach."],
+    ["Web Design Trainee", "VLSI company, 2024", "Designed and built responsive web pages."]
+  ],
+  trophies: [
+    "BCA, K.L.E. Society’s Degree College, 2023 to 2026, CGPA 7.93",
+    "1st Prize, national level karate tournament",
+    "Co-founder, GITXTRIBE Tech Club",
+    "Best Student Award, 10th standard",
+    "Certificates: Python for Data Science, Power BI, Ethical Hacking",
+    "Hackathons: JSS Navothana 24-hour, INNOVEX 2023"
+  ]
+};
+/* ===== END OF EDITABLE TEXT ===== */
+
+const $ = id => document.getElementById(id);
+$("name").textContent = $("hudName").textContent = ME.name;
+$("intro").textContent = ME.intro;
+$("outro").textContent = ME.outro;
+$("gh").href = ME.github;
+const el = (tag, cls, html) => { const e = document.createElement(tag); e.className = cls; e.innerHTML = html || ""; return e; };
+
+ME.levels.forEach(([t, s, d, url], i) => $("lv").append(el("details", "level",
+  `<summary><span class="px"><span>Level ${i + 1}</span><span>Open ▼</span></span><h3>${t}</h3>${s}</summary>
+   <div><p>${d}</p><a class="btn" href="${url || ME.github}" target="_blank" rel="noopener">${url ? "Play level" : "See my GitHub"}</a></div>`)));
+
+ME.powers.forEach(([icon, n, d]) => {
+  $("pw").append(el("div", "power", `<b>${icon}</b><h3>${n}</h3>${d}`));
+});
+ME.quests.forEach(([r, p, d]) => $("q").append(el("div", "quest", `<h3>${r}</h3><b>${p}</b><p>${d}</p>`)));
+ME.trophies.forEach(t => $("tr").append(el("div", "quest", "★ " + t)));
+ME.links.forEach(([n, u]) => { const a = el("a", "btn", n); a.href = u; a.target = "_blank"; a.rel = "noopener"; $("links").append(a); });
+
+const bar = () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const p = max > 0 ? Math.min(100, Math.round(scrollY / max * 100)) : 0;
+  $("xp").style.width = p + "%"; $("pct").textContent = p + "%";
+  const h = $("hero"); h.style.left = p + "%"; h.classList.add("run");
+  clearTimeout(h.t); h.t = setTimeout(() => h.classList.remove("run"), 150);
+};
+addEventListener("scroll", bar, { passive: true }); bar();
+$("tape").textContent = (ME.powers.map(p => p[1]).join(" ★ ") + " ★ ").repeat(4);
+
+// robot that follows the cursor or finger
+document.body.insertAdjacentHTML("beforeend", `<svg id="bot" viewBox="0 0 12 14" aria-hidden="true"><path fill="#ffe500" d="M5 0h2v2H5z"/><path fill="#000" d="M1 2h10v7H1zM3 10h6v2H3zM3 12h2v2H3zM7 12h2v2H7z"/><path fill="#fff" d="M2 3h8v5H2z"/><g id="eyes" fill="#000"><path d="M3 4h2v2H3zM7 4h2v2H7z"/></g></svg>`);
+let tx = innerWidth - 60, ty = innerHeight - 90, x = tx, y = ty;
+const aim = e => { tx = Math.min(e.clientX + 18, innerWidth - 50); ty = Math.min(e.clientY + 18, innerHeight - 60); };
+addEventListener("pointermove", aim, { passive: true });
+addEventListener("pointerdown", aim, { passive: true });
+const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+(function move(t) {
+  const dx = tx - x, dy = ty - y;
+  x += dx * .08; y += dy * .08;
+  $("bot").style.transform = `translate(${x}px,${y + (still ? 0 : Math.sin(t / 250) * 4 || 0)}px) rotate(${Math.max(-15, Math.min(15, dx / 10))}deg)`;
+  $("eyes").setAttribute("transform", `translate(${Math.sign(Math.round(dx / 20))} ${Math.sign(Math.round(dy / 20))})`);
+  requestAnimationFrame(move);
+})(0);
+
+// pixel burst on tap
+addEventListener("click", e => {
+  if (!e.detail || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  for (let i = 0; i < 10; i++) {
+    const b = el("i", "bit"), a = i * Math.PI / 5;
+    b.style.left = e.clientX + "px"; b.style.top = e.clientY + "px";
+    document.body.append(b);
+    b.animate([{ transform: "none" }, { transform: `translate(${Math.cos(a) * 60}px,${Math.sin(a) * 60}px) scale(0)` }], { duration: 500, easing: "steps(7)" }).onfinish = () => b.remove();
+  }
+});
+
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(list => list.forEach(x => {
+    if (x.isIntersecting) { x.target.classList.remove("hide"); io.unobserve(x.target); }
+  }));
+  document.querySelectorAll("h2,.level,.power,.quest").forEach(e => {
+    if (e.getBoundingClientRect().top > innerHeight) {
+      e.classList.add("rv", "hide"); io.observe(e);
+      e.addEventListener("transitionend", () => e.classList.remove("rv"), { once: true });
+    }
+  });
+}
+</script>
+</body>
+</html>
